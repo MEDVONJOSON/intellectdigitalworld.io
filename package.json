@@ -1,0 +1,30 @@
+{
+  "name": "intellect-digital-world",
+  "version": "1.0.0",
+  "description": "",
+  "main": ".codex-local-server.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MEDVONJOSON/IntellectDigitalWorld.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MEDVONJOSON/IntellectDigitalWorld/issues"
+  },
+  "homepage": "https://github.com/MEDVONJOSON/IntellectDigitalWorld#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.21.0"
+  }
+}

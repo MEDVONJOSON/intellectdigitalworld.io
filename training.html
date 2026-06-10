@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Training & Masterclass - INTELLECT DIGITAL WORLD</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/logo.jpg" rel="icon">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* BRANDING IMPROVEMENT */
+        .brand-gradient {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 100%) !important;
+            color: #fff;
+        }
+        .brand-header {
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .brand-modal-header {
+            background: linear-gradient(120deg, var(--dark) 0%, var(--primary) 100%);
+            color: #fff;
+            border-radius: 18px 18px 0 0;
+            border: none;
+            box-shadow: 0 4px 22px 4px rgba(0,0,0,0.10);
+            display: flex; align-items: center;
+            gap: 16px;
+        }
+        .brand-modal-header .fa-bolt {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        .brand-btn {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: #fff !important;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 4px 22px 0 rgba(200,36,47,0.08);
+        }
+        .brand-btn:hover {
+            filter: brightness(0.92);
+            opacity: 0.95;
+        }
+        .card-brand {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 40px 2px rgba(200,36,47,0.08);
+        }
+        .section-title {
+            color: var(--primary);
+            text-transform:uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .sidebar {
+            border-radius: 18px 0 0 18px;
+            box-shadow: 4px 0 30px 0 rgba(47,158,98,0.05);
+            font-weight: 600;
+        }
+        #sideNav .nav-link.active, #sideNav .nav-link:hover {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 100%);
+            color: #FFFFFF !important;
+            font-weight: bold;
+        }
+        .card-soft {
+            border-radius: 20px;
+            border: none;
+        }
+        .step-badge {
+            background: var(--primary);
+            color: #fff;
+        }
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 40px 2px rgba(200,36,47,0.11);
+        }
+        .brand-success {
+            background-color: var(--secondary) !important;
+            color: #fff;
+            font-weight: bold;
+        }
+        .brand-gradient-header {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 100%) !important;
+            color: #fff;
+        }
+        .hero-training {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 100%) !important;
+            color: #fff;
+            border-radius: 0 0 30px 30px;
+        }
+        .hero-training h1 {
+            color: var(--secondary) !important;
+        }
+        /* FIXED NAVBAR GRADIENT (forced) */
+        .navbar.navbar-dark.bg-primary {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 100%) !important;
+        }
+        .navbar-dark .navbar-nav .nav-link,
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: #FFFFFF !important;
+            background: transparent !important;
+            font-weight: 700;
+        }
+        .navbar-dark .navbar-nav .nav-link:hover,
+        .navbar-dark .navbar-nav .nav-link.active:hover {
+            color: #FFFFFF !important;
+            background: transparent !important;
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary) 100%) !important;
+            color: #fff !important;
+            border: none;
+            box-shadow: 0 4px 14px rgba(200,36,47,0.18);
+        }
+        
+        /* Enhanced Course Cards */
+        .card-brand:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 50px 5px rgba(200,36,47,0.15) !important;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sidebar .nav-link {
+            border-radius: 10px;
+            margin-bottom: 8px;
+            color: var(--dark) !important;
+            transition: all 0.3s ease;
+            padding: 12px 16px;
+        }
+        
+        .sidebar .nav-link i {
+            width: 24px;
+            margin-right: 10px;
+        }
+        
+        optgroup {
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        
+        optgroup option {
+            font-weight: normal;
+            padding-left: 20px;
+        }
+        
+        .badge {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            font-weight: 600;
+        }
+        
+        .form-select, .form-control {
+            border-radius: 8px;
+            border: 1.5px solid #e0e0e0;
+            padding: 10px 14px;
+        }
+        
+        .form-select:focus, .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(200,36,47,0.15);
+        }
+        
+        /* Training Mode Cards */
+        .training-mode-card {
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .training-mode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        
+        .training-mode-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(5,23,51,0.04), rgba(200,36,47,0.05));
+            box-shadow: 0 8px 30px rgba(200,36,47,0.2);
+        }
+        
+        .training-mode-card.selected i {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        /* AI Assistant Branding Styles */
+        .ai-assistant-modal .modal-content { border: none; box-shadow: 0 10px 40px rgba(200, 36, 47, 0.2); }
+        .ai-assistant-modal .modal-header { border-bottom: 2px solid rgba(255, 255, 255, 0.2); }
+        .ai-assistant-badge { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: white; border: none; }
+        .ai-chat-message-user { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%) !important; color: white !important; border: none !important; }
+        .ai-chat-message-ai { background: #fff !important; border-left: 4px solid var(--secondary) !important; }
+        .ai-quick-action-btn { background: #fff; border: 2px solid var(--primary); color: var(--primary); transition: all 0.3s ease; }
+        .ai-quick-action-btn:hover { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(200, 36, 47, 0.3); }
+        .ai-suggested-question { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); border: none; color: #fff; transition: all 0.3s ease; }
+        .ai-suggested-question:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(200, 36, 47, 0.3); color: #fff; }
+        .ai-voice-btn { border-color: var(--primary); color: var(--primary); }
+        .ai-voice-btn:hover, .ai-voice-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .ai-send-btn { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); border: none; color: #fff; }
+        .ai-send-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(200, 36, 47, 0.3); color: #fff; }
+        .ai-welcome-icon { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .ai-brand-text { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; }
+    
+        /* Social Floating Buttons */
+        .social-float-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+        .social-float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white !important;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        .social-float-btn:hover {
+            transform: scale(1.1);
+        }
+        .social-float-whatsapp { background-color: #25d366; }
+        .social-float-facebook { background-color: #1877f2; }
+        
+        /* Admin UI */
+        .admin-panel {
+            display: none;
+            background: #fff;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .admin-active .admin-panel { display: block; }
+        .admin-trigger {
+            cursor: pointer;
+            opacity: 0.1;
+        }
+        .admin-trigger:hover { opacity: 0.5; }
+
+    </style>
+    </head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="img/logo.jpg" alt="INTELLECT DIGITAL WORLD" style="height: 90px; width:auto;"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navTrain"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navTrain">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="training.html">Training</a></li>
+                </ul>
+                <button type="button" class="btn btn-primary ms-lg-3" data-bs-toggle="modal" data-bs-target="#aiAssistantModal"><i class="fa fa-robot me-2"></i>AI Assistance</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AI Assistant Modal Start -->
+    <div class="modal fade ai-assistant-modal" id="aiAssistantModal" tabindex="-1" aria-labelledby="aiAssistantModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content" style="height: 85vh; display: flex; flex-direction: column;">
+                <div class="modal-header brand-gradient-header text-white d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <h5 class="modal-title mb-0" id="aiAssistantModalLabel">
+                            <i class="fa fa-robot me-2"></i><span class="ai-brand-text">INTELLECT DIGITAL WORLD</span> AI Assistant
+                        </h5>
+                        <span class="badge ai-assistant-badge ms-2" id="chatStatus">
+                            <i class="fa fa-circle" style="font-size: 8px; color: #34d058;"></i> Online
+                        </span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-light" type="button" onclick="exportChatHistory()" title="Export Chat">
+                            <i class="fa fa-download"></i>
+                        </button>
+                        <button class="btn btn-sm btn-light" type="button" onclick="showQuickActions()" title="Quick Actions" id="quickActionsBtn">
+                            <i class="fa fa-bolt"></i>
+                        </button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body flex-grow-1 p-0" style="display: flex; flex-direction: column; overflow: hidden;">
+                    <div id="quickActionsPanel" class="p-3 border-bottom" style="display: none; background: linear-gradient(to bottom, #f7fbff, #ffffff);">
+                        <h6 class="mb-2"><i class="fa fa-bolt me-2 brand-accent"></i><span class="ai-brand-text">Quick Actions</span></h6>
+                        <div class="d-flex flex-wrap gap-2" id="quickActionButtons"></div>
+                    </div>
+                    <div class="flex-grow-1 p-3" id="aiChatBody" style="overflow-y: auto; background: linear-gradient(to bottom, #fafafa, #ffffff);">
+                        <div id="aiChatMessages" style="min-height: 100%;">
+                            <div class="welcome-message text-center mb-4">
+                                <div class="mb-3">
+                                    <i class="fa fa-robot ai-welcome-icon" style="font-size: 64px;"></i>
+                                </div>
+                                <h4 class="mb-2 ai-brand-text">Welcome to INTELLECT DIGITAL WORLD</h4>
+                                <p class="text-muted mb-1">Where <strong class="brand-accent">Techlinks</strong> Us</p>
+                                <p class="text-muted mb-4">Your Intelligent AI Educational Assistant</p>
+                                <p class="mb-3" style="color: #555;">I'm here to help you explore our digital world of learning and innovation:</p>
+                                <div class="row g-2 justify-content-center mb-3">
+                                    <div class="col-auto"><span class="ai-capability-badge"><i class="fa fa-graduation-cap me-1"></i>Course Information</span></div>
+                                    <div class="col-auto"><span class="ai-capability-badge-alt"><i class="fa fa-route me-1"></i>Learning Paths</span></div>
+                                    <div class="col-auto"><span class="ai-capability-badge"><i class="fa fa-user-plus me-1"></i>Registration Help</span></div>
+                                    <div class="col-auto"><span class="ai-capability-badge-alt"><i class="fa fa-lightbulb me-1"></i>Study Tips</span></div>
+                                </div>
+                                <p class="text-muted small">Powered by Intellectual Digital Intelligence</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="suggestedQuestions" class="p-2 border-top bg-white">
+                        <small class="brand-accent d-block mb-2 fw-bold"><i class="fa fa-lightbulb me-1"></i>Suggested questions:</small>
+                        <div class="d-flex flex-wrap gap-2" id="suggestedQuestionsContainer"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-white">
+                    <div class="input-group w-100">
+                        <button class="btn ai-voice-btn" type="button" onclick="startVoiceInput()" title="Voice Input" id="voiceBtn">
+                            <i class="fa fa-microphone"></i>
+                        </button>
+                        <input type="text" class="form-control" id="aiChatInput" placeholder="Ask me about courses, training, registration, or anything educational..." style="border-color: var(--primary);" onkeypress="if(event.key === 'Enter' && !event.shiftKey) {event.preventDefault(); sendAIMessage();}">
+                        <button class="btn ai-send-btn" type="button" onclick="sendAIMessage()" id="sendBtn">
+                            <i class="fa fa-paper-plane"></i> Send
+                        </button>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" style="border-color: var(--primary); color: var(--primary);">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="clearAIChat(); return false;"><i class="fa fa-trash me-2 brand-accent"></i>Clear Chat</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="exportChatHistory(); return false;"><i class="fa fa-download me-2 brand-accent"></i>Export Chat</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="loadChatHistory(); return false;"><i class="fa fa-history me-2 brand-accent"></i>Load History</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="showLearningPath(); return false;"><i class="fa fa-route me-2 brand-accent"></i>Learning Path</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="getCourseRecommendations(); return false;"><i class="fa fa-book me-2 brand-accent"></i>Course Recommendations</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- AI Assistant Modal End -->
+
+    <section class="hero-training py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="badge bg-white text-primary mb-3 px-3 py-2">
+                        <i class="fas fa-fire me-1"></i>16 Professional Programs Available
+                    </div>
+                    <h1 class="display-4 fw-bold mb-3">Build Practical Digital Skills for Today's and Tomorrow's Workforce</h1>
+                    <p class="lead mb-4">Hands-on, instructor-led training for students, young professionals, entrepreneurs, and businesses. Learn with real-world projects, industry-standard tools, career-focused tech education, and innovation-driven entrepreneurship.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle fa-2x me-2"></i>
+                            <span>Hands-on Learning</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-users fa-2x me-2"></i>
+                            <span>Real-world Projects</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-briefcase fa-2x me-2"></i>
+                            <span>Career-focused Tech Education</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center d-none d-lg-block">
+                    <i class="fas fa-graduation-cap fa-10x opacity-75" style="color: rgba(255,255,255,0.4);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-3 sidebar p-0">
+                <div class="p-3">
+                    <h6 class="text-muted text-uppercase mb-3" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <i class="fas fa-graduation-cap me-2"></i>Training Portal
+                    </h6>
+                    <nav class="nav flex-column" id="sideNav">
+                        <a class="nav-link active" href="#" data-target="#sec-student">
+                            <i class="fas fa-user-graduate"></i>Registration Form
+                        </a>
+                        <a class="nav-link" href="#" data-target="#sec-selection">
+                            <i class="fas fa-book-open"></i>Browse Courses
+                        </a>
+                        <a class="nav-link" href="#" data-target="#sec-tutorials">
+                            <i class="fas fa-video"></i>Video Tutorials
+                        </a>
+                        <a class="nav-link" href="#" data-target="#sec-confirm">
+                            <i class="fas fa-clipboard-check"></i>My Applications
+                        </a>
+                        <hr class="my-2 opacity-25">
+                        <a class="nav-link" href="#" data-target="#sec-why">
+                            <i class="fas fa-star"></i>Why Join Us
+                        </a>
+                        <a class="nav-link" href="#" data-target="#sec-recent">
+                            <i class="fas fa-users"></i>Recent Students
+                        </a>
+                        <hr class="my-2 opacity-25">
+                        <a class="nav-link text-danger" href="#" data-target="#sec-admin" id="adminSideNavBtn">
+                            <i class="fas fa-lock"></i>Admin Panel
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="row g-4">
+                    <!-- Student Details Section -->
+                    <div class="col-12 content-section active" id="student-details-section">
+                        <div class="card card-soft">
+                            <div class="card-body p-4" id="sec-student">
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="step-badge me-2">1</span>
+                                    <h5 class="mb-0">Student Details</h5>
+                                </div>
+                                <form id="trainingRegisterForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Full Name</label>
+                                            <input id="trName" class="form-control" placeholder="Your name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email</label>
+                                            <input id="trEmail" type="email" class="form-control" placeholder="you@example.com" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Phone</label>
+                                            <input id="trPhone" class="form-control" placeholder="+232 7X XXXXX">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">City / Location</label>
+                                            <input id="trLocation" class="form-control" placeholder="e.g. Freetown">
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4" id="sec-selection">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <span class="step-badge me-2">2</span>
+                                        <h5 class="mb-0">Masterclass Selection</h5>
+                                    </div>
+                                    
+                                    <!-- Training Mode Selection -->
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-12">
+                                            <label class="form-label fw-bold">Training Mode <span class="text-danger">*</span></label>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <div class="card h-100 border-2 training-mode-card" data-mode="offline" style="cursor: pointer; transition: all 0.3s;">
+                                                        <div class="card-body text-center p-4">
+                                                            <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-3"></i>
+                                                            <h5 class="fw-bold mb-2">Offline Training</h5>
+                                                            <p class="text-muted small mb-0">In-person classroom sessions with direct interaction, hands-on practice, and networking opportunities</p>
+                                                            <div class="mt-3">
+                                                                <span class="badge bg-primary">Physical Classroom</span>
+                                                                <span class="badge bg-success">Face-to-Face</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="card h-100 border-2 training-mode-card" data-mode="online" style="cursor: pointer; transition: all 0.3s;">
+                                                        <div class="card-body text-center p-4">
+                                                            <i class="fas fa-laptop-house fa-3x text-success mb-3"></i>
+                                                            <h5 class="fw-bold mb-2">Online Training</h5>
+                                                            <p class="text-muted small mb-0">Live virtual classes via Zoom/Google Meet with flexible scheduling and remote learning convenience</p>
+                                                            <div class="mt-3">
+                                                                <span class="badge bg-info">Virtual Classes</span>
+                                                                <span class="badge bg-warning text-dark">Flexible</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" id="trMode" name="trainingMode" required>
+                                            <div class="invalid-feedback d-block" id="modeError" style="display: none !important;">
+                                                Please select a training mode
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row g-3">
+                                        <div class="col-md-7">
+                                            <label class="form-label">Choose Masterclass</label>
+                                            <select id="trProgram" class="form-select" required>
+                                                <option value="">Select a masterclass</option>
+                                                <optgroup label="🤖 AI & Emerging Tech">
+                                                    <option>Generative AI (8 Weeks)</option>
+                                                    <option>Responsive AI (10 Weeks)</option>
+                                                </optgroup>
+                                                <optgroup label="🌐 Web Development Basics">
+                                                    <option>Web Fundamental (4 Weeks)</option>
+                                                    <option>Introduction to Web Development (6 Weeks)</option>
+                                                    <option>Introduction To Programming (6 Weeks)</option>
+                                                </optgroup>
+                                                <optgroup label="🎨 Design">
+                                                    <option>UI UX Design (8 Weeks)</option>
+                                                    <option>Graphic Designing (6 Weeks)</option>
+                                                </optgroup>
+                                                <optgroup label="💻 Professional Web Development">
+                                                    <option>Front-End Development (10 Weeks)</option>
+                                                    <option>Back-End Development (12 Weeks)</option>
+                                                    <option>Full-Stack Development (16 Weeks)</option>
+                                                    <option>Web Development (12 Weeks)</option>
+                                                </optgroup>
+                                                <optgroup label="📱 Mobile & Digital">
+                                                    <option>Mobile App Development (14 Weeks)</option>
+                                                    <option>Digital Marketing (8 Weeks)</option>
+                                                </optgroup>
+                                                <optgroup label="📊 Data & Tools">
+                                                    <option>Data Analytics (10 Weeks)</option>
+                                                    <option>Git and Github Fundamental (3 Weeks)</option>
+                                                </optgroup>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label class="form-label">Preferred Schedule</label>
+                                            <select id="trSchedule" class="form-select" required>
+                                                <option value="">Select schedule</option>
+                                                <option>Weekday (Mon-Fri, Evenings)</option>
+                                                <option>Weekend (Sat-Sun)</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Notes (Optional)</label>
+                                            <textarea id="trNotes" class="form-control" rows="2" placeholder="Anything we should know?"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4" id="sec-confirm">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <span class="step-badge me-2">3</span>
+                                        <h5 class="mb-0">Confirm & Register</h5>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Payment Option</label>
+                                            <select id="trPayment" class="form-select" required>
+                                                <option value="">Select option</option>
+                                                <option>Pay in Full</option>
+                                                <option>Installments</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Referral (Optional)</label>
+                                            <input id="trReferral" class="form-control" placeholder="Who referred you?">
+                                        </div>
+                                    </div>
+
+                                    <!-- Make sure submit button is always visible and labeled -->
+                                    <div class="d-grid mt-4">
+                                        <button type="submit" class="btn btn-gradient btn-lg text-white">
+                                            <i class="fas fa-paper-plane me-2"></i>Submit Registration
+                                        </button>
+                                    </div>
+                                </form>
+                                <div id="trSuccess" class="alert alert-success d-none mt-3" role="alert">
+                                    Thank you! Your registration has been received. Our team will contact you shortly.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Why Join Section -->
+                    <div class="col-12 content-section" id="why-section">
+                        <div class="card card-soft mb-4" id="sec-why">
+                            <div class="card-body p-4">
+                                <h5 class="section-title mb-4">
+                                    <i class="fas fa-star me-2"></i>Why Join Our Masterclass?
+                                </h5>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fas fa-users fa-2x text-primary me-3"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Small Cohorts</h6>
+                                                <p class="text-muted small mb-0">Hands-on sessions with personalized attention from expert instructors</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fas fa-project-diagram fa-2x text-success me-3"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Real-World Projects</h6>
+                                                <p class="text-muted small mb-0">Build industry-standard projects that showcase your skills</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fas fa-certificate fa-2x text-warning me-3"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Professional Certification</h6>
+                                                <p class="text-muted small mb-0">Earn recognized certificates upon successful completion</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fas fa-briefcase fa-2x text-danger me-3"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Career Support</h6>
+                                                <p class="text-muted small mb-0">Portfolio review, interview prep, and job placement assistance</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fas fa-chalkboard-teacher fa-2x text-info me-3"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Expert Mentoring</h6>
+                                                <p class="text-muted small mb-0">Learn from industry professionals with years of experience</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start">
+                                            <i class="fas fa-network-wired fa-2x text-secondary me-3"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Community Access</h6>
+                                                <p class="text-muted small mb-0">Join our network of alumni and tech professionals</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-soft" id="sec-recent">
+                            <div class="card-body p-4">
+                                <h5 class="mb-3"><i class="fas fa-clipboard-list me-2 text-success"></i>Recent Registrations</h5>
+                                <ul id="trList" class="list-group list-group-flush small"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Masterclass Courses Section -->
+                    <div class="col-12 content-section" id="courses-section">
+                        <div class="mb-4">
+                            <h3 class="section-title mb-2">
+                                <i class="fas fa-book-open me-2"></i>Browse Our Masterclass Programs
+                            </h3>
+                            <p class="text-muted">Explore our comprehensive training programs organized by specialization. Click "Outline" to see full curriculum, or "Apply" to register for a course.</p>
+                        </div>
+                        
+                        
+    
+                        <div class="row" id="coursesGrid"></div>
+                    </div>
+
+                    <!-- Video Tutorials Section -->
+                    <div class="col-12 content-section" id="tutorials-section">
+                        <div class="mb-4">
+                            <h3 class="section-title mb-2">
+                                <i class="fas fa-video me-2"></i>Video Tutorials Library
+                            </h3>
+                            <p class="text-muted">Access free video tutorials for all our courses. Learn at your own pace with comprehensive video content.</p>
+                            
+                            
+                        </div>
+                        
+                        
+    
+                        <div class="row" id="tutorialsGrid">
+                            <!-- Tutorials will be rendered here -->
+                        </div>
+                    </div>
+
+                    
+                    <!-- Admin Section -->
+                    <div class="col-12 content-section" id="admin-section">
+                        <div class="card card-soft border-danger border-2">
+                            <div class="card-body p-4" id="sec-admin">
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="fas fa-user-shield fa-2x text-danger me-3"></i>
+                                    <h3 class="mb-0 text-danger">Administrator Dashboard</h3>
+                                </div>
+                                
+                                <div class="admin-panel mb-4" style="display: block;">
+                                    <h4 class="text-danger"><i class="fas fa-book-open me-2"></i>Add New Course</h4>
+                                    <form id="addCourseForm">
+                                        <div class="row g-3">
+                                            <div class="col-md-6"><input type="text" class="form-control" id="cTitle" placeholder="Course Title" required></div>
+                                            <div class="col-md-3">
+                                                <select class="form-select" id="cLevel">
+                                                    <option>Beginner</option>
+                                                    <option>Intermediate</option>
+                                                    <option>Advanced</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3"><input type="text" class="form-control" id="cDuration" placeholder="Duration (e.g., 8 Weeks)" required></div>
+                                            <div class="col-md-4"><input type="text" class="form-control" id="cCategory" placeholder="Category (e.g., AI & Tech)" required></div>
+                                            <div class="col-md-4"><input type="text" class="form-control" id="cIcon" placeholder="Icon Class (e.g., fa-brain)" value="fa-graduation-cap"></div>
+                                            <div class="col-md-4"><input type="number" class="form-control" id="cPrice" placeholder="Price (NLE)" required></div>
+                                            <div class="col-12"><textarea class="form-control" id="cOutline" rows="3" placeholder="Course Outline (comma separated)" required></textarea></div>
+                                            <div class="col-12"><button type="submit" class="btn btn-danger">Upload Course</button></div>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <div class="admin-panel mb-4" style="display: block;">
+                                    <h4 class="text-danger"><i class="fas fa-video me-2"></i>Add Video Tutorial</h4>
+                                    <form id="addTutorialForm">
+                                        <div class="row g-3">
+                                            <div class="col-md-5"><input type="text" class="form-control" id="tTitle" placeholder="Tutorial Title" required></div>
+                                            <div class="col-md-3"><input type="text" class="form-control" id="tCategory" placeholder="Category" required></div>
+                                            <div class="col-md-4"><input type="text" class="form-control" id="tVideoId" placeholder="YouTube Video ID (e.g., dQw4w9WgXcQ)" required></div>
+                                            <div class="col-12"><button type="submit" class="btn btn-danger">Upload Tutorial</button></div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Applications Section -->
+                    <div class="col-12 content-section" id="applications-section">
+                        <div class="card card-soft">
+                            <div class="card-body p-4">
+                                <h5 class="mb-3"><i class="fas fa-check-circle me-2 text-success"></i>My Applications</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Course</th>
+                                                <th>Schedule</th>
+                                                <th>Applied</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="applicationsTbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outline Modal (UPGRADED) -->
+    <div class="modal fade" id="outlineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header brand-modal-header">
+                    <i class="fas fa-bolt"></i>
+                    <h5 class="modal-title section-title" id="outlineTitle">Course Outline</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="outlineBody"></div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn brand-btn" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/emailjs-client.js"></script>
+    <script src="js/training.js"></script>
+    <!-- AI Assistant JavaScript - Enhanced Version -->
+    <script>
+        if (typeof chatHistory === 'undefined') { var chatHistory = []; var isVoiceRecording = false; var recognition = null; }
+        document.addEventListener('DOMContentLoaded', function(){
+            initializeAIAssistant(); initializeSuggestedQuestions(); initializeQuickActions();
+            const m = document.getElementById('aiAssistantModal');
+            if (m) m.addEventListener('shown.bs.modal', function(){ const i = document.getElementById('aiChatInput'); if (i){ i.focus(); updateSuggestedQuestions(); }});
+        });
+        function initializeAIAssistant(){
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition; recognition = new SR();
+                recognition.continuous = false; recognition.interimResults = false; recognition.lang = 'en-US';
+                recognition.onresult = e => { const t = e.results[0][0].transcript; const i = document.getElementById('aiChatInput'); if (i){ i.value = t; sendAIMessage(); } };
+                recognition.onerror = () => addMessageToChat('ai','Sorry, I had trouble understanding your voice. Please try typing your question.');
+            } else { const vb = document.getElementById('voiceBtn'); if (vb) vb.style.display = 'none'; }
+        }
+        function initializeSuggestedQuestions(){
+            const qs = [
+                'What courses does INTELLECT DIGITAL WORLD offer?',
+                'How do I get started?',
+                'What is the course duration?',
+                'Do you provide certificates?',
+                'Tell me about web development courses',
+                'What are your training prices?'
+            ];
+            const c = document.getElementById('suggestedQuestionsContainer'); if (!c) return;
+            qs.forEach(q=>{ const b=document.createElement('button'); b.className='btn btn-sm ai-suggested-question'; b.textContent=q; b.onclick=()=>{ const i=document.getElementById('aiChatInput'); if(i){ i.value=q; sendAIMessage(); } }; c.appendChild(b); });
+        }
+        function initializeQuickActions(){
+            const acts=[
+                {text:'Contact Support',icon:'fa-headset',action:()=>location.href='contact.html'},
+                {text:'Learning Path',icon:'fa-route',action:showLearningPath},
+                {text:'Course Recommendations',icon:'fa-star',action:getCourseRecommendations},
+                {text:'Study Tips',icon:'fa-lightbulb',action:()=>askAIQuestion('What are some effective study tips?')}
+            ];
+            const c=document.getElementById('quickActionButtons'); if(!c) return; acts.forEach(a=>{ const b=document.createElement('button'); b.className='btn btn-sm ai-quick-action-btn'; b.innerHTML=`<i class="fa ${a.icon} me-2"></i>${a.text}`; b.onclick=a.action; c.appendChild(b); });
+        }
+        function sendAIMessage(){
+            const input=document.getElementById('aiChatInput'); if(!input) return; const message=input.value.trim(); if(!message) return;
+            const welcome=document.querySelector('.welcome-message'); if(welcome) welcome.remove();
+            addMessageToChat('user',message); chatHistory.push({sender:'user',message,timestamp:new Date()}); saveChatHistory(); input.value=''; updateSuggestedQuestions();
+            const sendBtn=document.getElementById('sendBtn'); if(sendBtn) sendBtn.disabled=true; const typingId=addTypingIndicator();
+            setTimeout(()=>{ removeTypingIndicator(typingId); const resp=generateAIResponse(message); addMessageToChat('ai',resp); chatHistory.push({sender:'ai',message:resp,timestamp:new Date()}); saveChatHistory(); if(sendBtn) sendBtn.disabled=false; }, 800+Math.random()*700);
+        }
+        function addMessageToChat(sender,message){
+            const msgs=document.getElementById('aiChatMessages'); if(!msgs) return; if(msgs.querySelector('.welcome-message')) msgs.innerHTML='';
+            const wrap=document.createElement('div'); wrap.className=`mb-3 d-flex ${sender==='user'?'justify-content-end':'justify-content-start'} fade-in`; wrap.style.animation='fadeIn 0.3s ease-in';
+            const content=document.createElement('div'); content.className=sender==='user'?'alert ai-chat-message-user mb-0 shadow-sm':'alert ai-chat-message-ai mb-0 shadow-sm'; content.style.maxWidth='75%'; content.style.wordWrap='break-word';
+            if(sender==='ai'){ const ic=document.createElement('i'); ic.className='fa fa-robot me-2 brand-accent'; content.appendChild(ic); }
+            content.appendChild(formatMessage(message)); const ts=document.createElement('small'); ts.className='d-block text-muted mt-1'; ts.style.fontSize='0.75rem'; ts.textContent=new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); content.appendChild(ts);
+            wrap.appendChild(content); msgs.appendChild(wrap); scrollToBottom();
+        }
+        function formatMessage(message){ const frag=document.createDocumentFragment(); const urlr=/(https?:\/\/[^\s]+)/g; const parts=message.split(urlr); parts.forEach(p=>{ if(urlr.test(p)){ const a=document.createElement('a'); a.href=p; a.target='_blank'; a.textContent=p; a.className='brand-accent'; a.style.textDecoration='underline'; frag.appendChild(a);} else { frag.appendChild(document.createTextNode(p)); } }); return frag; }
+        function addTypingIndicator(){ const msgs=document.getElementById('aiChatMessages'); if(!msgs) return 'typing-indicator'; const d=document.createElement('div'); d.id='typing-indicator'; d.className='mb-3 d-flex justify-content-start'; const c=document.createElement('div'); c.className='alert ai-chat-message-ai mb-0'; c.innerHTML='<i class="fa fa-robot me-2 brand-accent"></i><span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>'; d.appendChild(c); msgs.appendChild(d); scrollToBottom(); return 'typing-indicator'; }
+        function removeTypingIndicator(id){ const d=document.getElementById(id); if(d) d.remove(); }
+        function scrollToBottom(){ const body=document.getElementById('aiChatBody'); if(body) setTimeout(()=>{ body.scrollTop=body.scrollHeight; },100); }
+        function generateAIResponse(m){ const message=m.toLowerCase();
+            if(message.includes('hello')||message.includes('hi')||message.includes('hey')) return "Hello! 👋 Welcome to INTELLECT DIGITAL WORLD - Where Techlinks Us!\n\nI'm your intelligent AI Educational Assistant, powered by Intellectual Digital Intelligence. I'm here to help you explore our digital world of learning:\n\n• Course information and recommendations\n• Registration and enrollment\n• Learning paths and study tips\n• Pricing and certificates\n• General educational guidance\n\nWhat would you like to know about our programs?";
+            if(message.includes('course')||message.includes('class')||message.includes('program')){
+                if(message.includes('web')||message.includes('development')) return "At INTELLECT DIGITAL WORLD, we offer comprehensive web development courses covering:\n\n• HTML, CSS, JavaScript fundamentals\n• React, Node.js, and full-stack development\n• Real-world projects and hands-on experience\n• Industry best practices\n\nOur courses are designed with Intellectual Digital Intelligence to bridge capability with genuine insight. Contact us for details about our training options.";
+                if(message.includes('ai')||message.includes('artificial intelligence')||message.includes('machine learning')) return "INTELLECT DIGITAL WORLD offers cutting-edge AI and Machine Learning courses:\n\n• Fundamentals of AI and neural networks\n• Deep learning and practical applications\n• Machine learning algorithms\n• Real-world AI project implementation\n\nPerfect for both beginners and advanced learners. These courses embody our mission to transform complexity into clarity. Contact us for details about available training options!";
+                if(message.includes('digital marketing')||message.includes('marketing')) return "Our Digital Marketing courses at INTELLECT DIGITAL WORLD include:\n\n• SEO optimization strategies\n• Social media marketing mastery\n• Content creation and management\n• Analytics and data-driven insights\n• Advertising campaigns\n\nDesigned to give you practical, industry-relevant skills that transform potential into progress.";
+                return "INTELLECT DIGITAL WORLD offers a diverse range of training options:\n\n📚 Web Development & Full-Stack\n🤖 AI & Machine Learning\n📱 Mobile App Development (Flutter, React Native)\n📊 Digital Marketing & SEO\n🎨 Graphic Design & Branding\n💼 Business & Entrepreneurship\n\nContact us to explore available training options and find the right path.";
+            }
+            if(message.includes('training')||message.includes('learn')) return "At INTELLECT DIGITAL WORLD, our training programs equip students, young professionals, entrepreneurs, and businesses with practical digital and technology skills for today's and tomorrow's workforce:\n\n✅ Hands-on learning\n✅ Real-world projects\n✅ Industry-standard digital tools and technologies\n✅ Career-focused tech education\n✅ Innovation and entrepreneurship\n✅ Flexible online and in-person options\n\nWhat specific skill would you like to learn in our digital world?";
+            if(message.includes('price')||message.includes('cost')||message.includes('fee')||message.includes('expensive')) return "INTELLECT DIGITAL WORLD offers competitive and fair pricing:\n\n• Short-term courses: Affordable investment in your future\n• Comprehensive programs: Value-driven pricing\n• Flexible payment plans available\n• Scholarships for eligible students\n• Transparent pricing - no hidden fees\n\nContact us at +23278091467 or intellectmedia@gmail.com for detailed pricing. Contact us to explore options. We believe in making quality education accessible!";
+            if(message.includes('register')||message.includes('sign up')||message.includes('enroll')||message.includes('apply')) return "Join INTELLECT DIGITAL WORLD - Where Techlinks Us! To get started, contact our team at intellectmedia@gmail.com or +23278091467. We will help you choose the right service or training option and guide you through the next steps.";
+            if(message.includes('duration')||message.includes('long')||message.includes('time')||message.includes('weeks')||message.includes('months')) return "Course durations vary:\n\n⏱️ Short courses: 2-4 weeks\n📅 Standard programs: 1-3 months\n🎓 Comprehensive courses: 3-6 months\n\nEach training option has a schedule available from our team. You can learn at your own pace with our flexible online format!";
+            if(message.includes('certificate')||message.includes('certification')||message.includes('diploma')) return "Yes! ✅ Upon successful completion at INTELLECT DIGITAL WORLD, you'll receive:\n\n• Professional digital certificate of completion\n• Verifiable certificate with unique code\n• LinkedIn-shareable credentials\n• Professional resume enhancement\n• Industry-recognized certification\n• Proof of your Intellectual Digital Intelligence journey\n\nAll certificates are included in your course investment! Transform your learning into credentials that matter.";
+            if(message.includes('study tip')||message.includes('how to study')||message.includes('learn effectively')) return "Effective Study Tips from INTELLECT DIGITAL WORLD:\n\n📖 Create a consistent study schedule\n🎯 Set clear, achievable learning goals\n💡 Use the Pomodoro technique for focused sessions\n📝 Take comprehensive notes and review regularly\n🤝 Engage with our learning community\n❓ Ask questions - our TechMinds are here to help\n🧠 Teach others to reinforce your understanding\n✅ Practice with real-world projects\n🔗 Connect concepts to create meaningful insights\n\nRemember: We believe in transforming complexity into clarity through consistent, intelligent learning!";
+            if(message.includes('help')||message.includes('support')||message.includes('assistance')) return "I'm here to help! 💬\n\nAt INTELLECT DIGITAL WORLD, I can assist you with:\n• Course information and recommendations\n• Registration and enrollment process\n• Personalized learning paths\n• Study strategies and tips\n• Technical support\n• General educational guidance\n\nFor direct support from our team:\n📧 Email: intellectmedia@gmail.com\n📞 Phone: +23278091467\n📍 Location: Freetown, Sierra Leone\n🌐 Visit: contact.html\n\nWhat do you need help with today?";
+            if(message.includes('contact')||message.includes('email')||message.includes('phone')) return "INTELLECT DIGITAL WORLD Contact Information:\n\n📧 Email: intellectmedia@gmail.com\n📞 Phone: +23278091467\n📍 Location: Freetown, Sierra Leone\n🌐 Website: Intellect Digital World - Where Techlinks Us\n💼 Services: Digital Technology Solutions, Training, Courses\n\nOur team of TechMinds is ready to help you transform your potential into progress. Visit our Contact page for a detailed contact form!";
+            if(message.includes('recommend')||message.includes('suggest')) return getCourseRecommendations();
+            return "Thank you for your question! 🤔\n\nAt INTELLECT DIGITAL WORLD, I'm here to help you explore our digital world of learning. Based on your question, I can assist with:\n\n• Course details and personalized recommendations\n• Registration and enrollment guidance\n• Learning strategies and study paths\n• Pricing and certification information\n• Study tips and educational guidance\n• General inquiries about our services\n\nCould you provide more specific details? I'm powered by Intellectual Digital Intelligence to help transform complexity into clarity!";
+        }
+        function showQuickActions(){ const p=document.getElementById('quickActionsPanel'); if(!p) return; const vis=p.style.display!=='none'; p.style.display=vis?'none':'block'; const b=document.getElementById('quickActionsBtn'); if(b) b.classList.toggle('active',!vis); }
+        function showLearningPath(){ const r=`🗺️ INTELLECT DIGITAL WORLD Learning Path:\n\nTransform your potential into progress with our structured approach:\n\n1️⃣ START: Choose your interest area\n   • Web Development & Full-Stack\n   • AI & Machine Learning\n   • Digital Marketing & SEO\n   • Mobile App Development\n\n2️⃣ FOUNDATION: Complete beginner courses\n   • Master basic concepts and fundamentals\n   • Set up your development environment\n   • Understand core principles\n\n3️⃣ INTERMEDIATE: Build practical skills\n   • Hands-on projects and real-world applications\n   • Work on industry-relevant challenges\n   • Develop problem-solving abilities\n\n4️⃣ ADVANCED: Specialize and master\n   • Advanced topics and deep dives\n   • Portfolio development\n   • Expert-level expertise\n\n5️⃣ CERTIFICATION: Get certified\n   • Complete comprehensive projects\n   • Receive industry-recognized certificates\n   • Transform learning into credentials\n\nWhere Techlinks Us - Your journey to Intellectual Digital Intelligence starts here! Tell me your interests for a personalized path.`; askAIQuestion('Show me a learning path'); setTimeout(()=>addMessageToChat('ai',r),500); }
+        function getCourseRecommendations(){ askAIQuestion('recommend courses for me'); setTimeout(()=>{ const r=`🎯 INTELLECT DIGITAL WORLD Course Recommendations:\n\nRecommended for Beginners:\n• Introduction to Web Development\n• Digital Marketing Basics\n• Graphic Design Fundamentals\n• Basic Programming Concepts\n\nPerfect for Intermediate Learners:\n• Advanced JavaScript & React\n• AI & Machine Learning Essentials\n• Full-Stack Development\n• Mobile App Development (Flutter/React Native)\n\nFor Advanced Professionals:\n• Expert-level specialization courses\n• Industry-specific training programs\n• Advanced AI and Machine Learning\n• Enterprise-level development\n\n💡 Tip: At INTELLECT DIGITAL WORLD, we recommend starting with foundational courses and progressively building to advanced topics. This approach helps transform complexity into clarity.\n\nWould you like detailed information on any specific course?`; addMessageToChat('ai',r); },500); }
+        function askAIQuestion(q){ const i=document.getElementById('aiChatInput'); if(i){ i.value=q; sendAIMessage(); } }
+        if(!document.getElementById('ai-assistant-animations')){ const s=document.createElement('style'); s.id='ai-assistant-animations'; s.textContent='@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.fade-in{animation:fadeIn .3s ease-in}.typing-dots span{animation:blink 1.4s infinite}.typing-dots span:nth-child(2){animation-delay:.2s}.typing-dots span:nth-child(3){animation-delay:.4s}@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}'; document.head.appendChild(s); }
+    </script>
+    
+    <div style="text-align: center; margin: 20px 0;">
+        <i class="fas fa-cog admin-trigger" onclick="toggleAdmin()" title="Admin Login"></i>
+    </div>
+    
+    <!-- Social Floating Buttons -->
+    <div class="social-float-container">
+        <a href="https://wa.me/23278091467" target="_blank" class="social-float-btn social-float-whatsapp" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/61554854019967/posts/122280836174161800/?app=fbl" target="_blank" class="social-float-btn social-float-facebook" title="Visit our Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+    
+</body>
+</html>
