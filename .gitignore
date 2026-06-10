@@ -27,3 +27,11 @@ build/
 # IDE
 .vscode/
 .idea/
+
+# Codex local server files
+.codex-local-server*
+
+# Unused/duplicate images
+img/Gemini_Generated_Image_*
+img/team-osman.jpg
+img/team-saheed.jpg
